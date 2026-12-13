@@ -1,6 +1,6 @@
 // Vercel serverless function: GET -> { n }, POST { delta: 1 | -1 } -> { n }
 // Stores one number in Upstash Redis (Vercel Marketplace). No names, emails or IPs are kept;
-// a hashed IP is held for 10 seconds only to stop rapid repeat clicks.
+// a hashed IP is held for 3 seconds only to stop rapid repeat clicks.
 const crypto = require('crypto');
 
 // Finds the Upstash REST URL/token whatever prefix Vercel gave them
@@ -44,7 +44,7 @@ module.exports = async (req, res) => {
       const up = body && Number(body.delta) > 0;
       const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
       const h = crypto.createHash('sha256').update('stemflow:' + ip).digest('hex').slice(0, 16);
-      const ok = await redis('set', 'stemflow:rl:' + h, '1', 'EX', '10', 'NX');
+      const ok = await redis('set', 'stemflow:rl:' + h, '1', 'EX', '3', 'NX');
       if (ok !== 'OK') {
         const v = await redis('get', KEY);
         return res.status(429).json({ n: Number(v) || 0 });

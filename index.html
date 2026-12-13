@@ -753,6 +753,43 @@ html[data-theme="dark"] blockquote{border-top-color:rgba(238,240,255,.6)}
 .endorse-count{margin:16px 0 0;font-size:.95rem;color:var(--ink2)}
 .endorse-count b{font-family:var(--head);font-size:1.5rem;font-weight:700;color:var(--ink);margin-right:4px;font-variant-numeric:tabular-nums}
 .endorse-count[hidden]{display:none}
+
+/* top-bar endorse button: prominent, always in reach */
+.endorse-top{height:40px;padding:0 16px;gap:8px;border:0;background:var(--grad);color:#fff;font-size:.88rem;font-weight:700;box-shadow:0 8px 20px -8px rgba(79,70,229,.65)}
+.endorse-top:hover{color:#fff;transform:translateY(-1px)}
+.endorse-top svg{width:17px;height:17px;transition:transform 400ms cubic-bezier(.34,1.56,.64,1)}
+.endorse-top .cnt{display:inline-grid;place-items:center;min-width:28px;height:24px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.22);font-family:var(--head);font-size:.85rem;font-variant-numeric:tabular-nums}
+.endorse-top .cnt[hidden]{display:none}
+.endorse-top[aria-pressed="true"]{background:#e3f6ec;color:#0f7a4a;box-shadow:inset 0 0 0 1px rgba(15,122,74,.35)}
+.endorse-top[aria-pressed="true"] svg{fill:currentColor}
+.endorse-top[aria-pressed="true"] .cnt{background:rgba(15,122,74,.12)}
+.endorse-top.pop svg{animation:heart-pop 520ms cubic-bezier(.34,1.56,.64,1)}
+@keyframes heart-pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.endorse-top.pop svg{animation:none}}
+@media (max-width:760px){.endorse-top{width:auto!important;padding:0 12px!important}}
+html[data-theme="dark"] .endorse-top[aria-pressed="true"]{background:rgba(16,185,129,.16);color:#6ee7b7}
+
+/* back to top */
+.totop{position:fixed;right:22px;bottom:22px;z-index:30;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--pen);border:1px solid var(--glass-b);background:var(--glass);box-shadow:var(--glass-sh),0 12px 28px -12px rgba(79,70,229,.45);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity 260ms ease,transform 360ms cubic-bezier(.22,1,.36,1),color 200ms}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{color:var(--ink);transform:translateY(-2px)}
+.totop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.totop{right:14px;bottom:14px;width:44px;height:44px}}
+@media (prefers-reduced-motion: reduce){.totop{transition:opacity 200ms}}
+html[data-theme="dark"] .totop{color:#c7d2fe}
+@media print{.totop{display:none}}
+
+/* keep the endorse button reachable while the timeline bar is showing */
+.bar .in{position:relative;z-index:2}
+.tbar{z-index:1}
+.bar.tl-mode .in{opacity:1;transform:none;pointer-events:none}
+.bar.tl-mode .in>*{visibility:hidden}
+.bar.tl-mode .in .tools{visibility:visible}
+.bar.tl-mode .in .tools>:not(.endorse-top){visibility:hidden}
+.bar.tl-mode .endorse-top{pointer-events:auto}
+.bar.tl-mode .tb-skip{display:none}
+.bar.tl-mode .tb-in{padding-right:190px}
+@media (max-width:900px){.bar.tl-mode .tb-in{padding-right:96px}}
 </style>
 </head>
 <body>
@@ -775,7 +812,7 @@ html[data-theme="dark"] blockquote{border-top-color:rgba(238,240,255,.6)}
       <a href="#cau-hoi">Câu hỏi</a>
       <a href="#de-nghi">Đề nghị của tôi</a>
     </nav>
-    <div class="tools"><button type="button" class="tbtn" id="themeToggle" aria-pressed="false" aria-label="Chuyển nền sáng hoặc tối"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">Nền tối</span></button><button type="button" class="tbtn" id="stemToggle" hidden aria-pressed="true" title="Ẩn hoặc hiện Stem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="11" r=".6"/><circle cx="14.5" cy="11" r=".6"/><path d="M9.5 14.5c1.4 1 3.6 1 5 0"/></svg><span class="lbl">Ẩn Stem</span></button></div>
+    <div class="tools"><button type="button" class="tbtn" id="themeToggle" aria-pressed="false" aria-label="Chuyển nền sáng hoặc tối"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">Nền tối</span></button><button type="button" class="tbtn" id="stemToggle" hidden aria-pressed="true" title="Ẩn hoặc hiện Stem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="11" r=".6"/><circle cx="14.5" cy="11" r=".6"/><path d="M9.5 14.5c1.4 1 3.6 1 5 0"/></svg><span class="lbl">Ẩn Stem</span></button><button type="button" class="tbtn endorse-top" id="endorseTop" aria-pressed="false" title="Đồng tình với nguyên tắc ghi nhận đúng tác giả và xác minh trên tài liệu gốc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="lbl">Đồng tình</span><b class="cnt" hidden></b></button></div>
   </div>
 </div>
 
@@ -1585,6 +1622,7 @@ html[data-theme="dark"] blockquote{border-top-color:rgba(238,240,255,.6)}
   </div>
 </footer>
 
+<button type="button" class="totop" id="toTop" aria-label="Lên đầu trang" title="Lên đầu trang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Ảnh phóng to">
   <button type="button" id="lbclose">Đóng</button>
   <img id="lbimg" alt="">
@@ -1786,27 +1824,47 @@ var STEM = {
   }
 
   /* Endorse counter: talks to /api/endorse (Vercel function + Upstash Redis).
-     If the endpoint is missing (e.g. file opened locally), the count stays hidden. No identity is sent. */
-  var ENDORSE_API = '/api/endorse';
-  var en = document.getElementById('endorse');
-  if (en){
-    var lab = en.querySelector('span'), box = document.getElementById('endorseCount'), note = document.getElementById('endorseNote');
+     Two buttons (top bar + end of page) share one state. If the endpoint is missing
+     (e.g. file opened locally), counts stay hidden. No identity is sent. */
+  var ENDORSE_API = '/api/endorse', KEY = 'sf-endorse-v2';
+  var en = document.getElementById('endorse'), top = document.getElementById('endorseTop');
+  if (en || top){
+    var box = document.getElementById('endorseCount'), note = document.getElementById('endorseNote');
     var live = /^https?:$/.test(location.protocol), busy = false;
-    function show(n){ if (typeof n !== 'number' || !isFinite(n)) return; box.querySelector('b').textContent = n.toLocaleString('vi-VN'); box.hidden = false;
-      note.textContent = 'Đây không phải bình chọn ai đúng ai sai. Trang không thu thập danh tính; chỉ đếm tổng số lượt đồng tình, mỗi trình duyệt một lượt.'; }
-    function paintEn(){ var on = load('sf-endorse') === '1'; en.setAttribute('aria-pressed', on ? 'true' : 'false'); lab.textContent = on ? 'Bạn đã ghi nhận sự đồng tình' : 'Tôi đồng tình với nguyên tắc này'; }
-    function read(r){ return r.ok || r.status === 429 ? r.json() : null; }
+    function show(n){
+      if (typeof n !== 'number' || !isFinite(n)) return;
+      var t = n.toLocaleString('vi-VN');
+      if (box){ box.querySelector('b').textContent = t; box.hidden = false; }
+      if (top){ var c = top.querySelector('.cnt'); c.textContent = t; c.hidden = false; }
+      if (note) note.textContent = 'Đây không phải bình chọn ai đúng ai sai. Trang không thu thập danh tính; chỉ đếm tổng số lượt đồng tình, mỗi trình duyệt một lượt.';
+    }
+    function paint(){
+      var on = load(KEY) === '1';
+      if (en){ en.setAttribute('aria-pressed', on ? 'true' : 'false'); en.querySelector('span').textContent = on ? 'Bạn đã ghi nhận sự đồng tình' : 'Tôi đồng tình với nguyên tắc này'; }
+      if (top){ top.setAttribute('aria-pressed', on ? 'true' : 'false'); top.querySelector('.lbl').textContent = on ? 'Đã đồng tình' : 'Đồng tình'; }
+    }
+    function read(r){ return r.ok || r.status === 429 ? r.json().then(function(j){ j._st = r.status; return j; }) : null; }
+    function send(delta, retry){
+      return fetch(ENDORSE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ delta: delta }) })
+        .then(read).then(function(j){
+          if (!j) return;
+          if (j._st === 429 && !retry) return new Promise(function(r){ setTimeout(r, 3500); }).then(function(){ return send(delta, true); });
+          show(Number(j.n));
+        });
+    }
     if (live) fetch(ENDORSE_API, { cache: 'no-store' }).then(read).then(function(j){ if (j) show(Number(j.n)); }).catch(function(){});
-    en.addEventListener('click', function(){
+    function toggle(){
       if (busy) return;
-      var on = load('sf-endorse') !== '1';
-      store('sf-endorse', on ? '1' : null); paintEn();
+      var on = load(KEY) !== '1';
+      store(KEY, on ? '1' : null); paint();
+      if (on && top){ top.classList.remove('pop'); void top.offsetWidth; top.classList.add('pop'); }
       if (!live) return;
       busy = true;
-      fetch(ENDORSE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ delta: on ? 1 : -1 }) })
-        .then(read).then(function(j){ if (j) show(Number(j.n)); }).catch(function(){}).then(function(){ busy = false; });
-    });
-    paintEn();
+      send(on ? 1 : -1).catch(function(){}).then(function(){ busy = false; });
+    }
+    if (en) en.addEventListener('click', toggle);
+    if (top) top.addEventListener('click', toggle);
+    paint();
   }
 })();
 
@@ -1829,6 +1887,17 @@ var STEM = {
   function paint(){var dk=d.getAttribute('data-theme')==='dark';b.querySelector('.lbl').textContent=dk?'Nền sáng':'Nền tối';b.setAttribute('aria-pressed',dk?'true':'false');if(m)m.content=dk?'#0b1030':'#f5f3ff';}
   b.addEventListener('click',function(){var dk=d.getAttribute('data-theme')!=='dark';if(dk)d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');try{if(dk)localStorage.setItem('sf-theme','dark');else localStorage.removeItem('sf-theme');}catch(e){}paint();});
   paint();
+})();
+</script>
+<script>
+/* Back to top: shows after the first screen, smooth unless reduced motion. */
+(function(){
+  var b=document.getElementById('toTop'); if(!b) return;
+  var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches, t=false;
+  function f(){ t=false; b.classList.toggle('on', window.scrollY > Math.max(600, window.innerHeight*.9)); }
+  window.addEventListener('scroll',function(){ if(!t){ t=true; requestAnimationFrame(f); } },{passive:true});
+  b.addEventListener('click',function(){ window.scrollTo({top:0,behavior:rm?'auto':'smooth'}); var h=document.querySelector('.bar .brand'); if(h) setTimeout(function(){ h.focus({preventScroll:true}); }, rm?0:600); });
+  f();
 })();
 </script>
 </body>
