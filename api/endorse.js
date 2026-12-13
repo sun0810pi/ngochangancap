@@ -3,8 +3,19 @@
 // a hashed IP is held for 10 seconds only to stop rapid repeat clicks.
 const crypto = require('crypto');
 
-const URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// Finds the Upstash REST URL/token whatever prefix Vercel gave them
+// (KV_REST_API_URL, STORAGE_KV_REST_API_URL, UPSTASH_REDIS_REST_URL, ...).
+function findEnv() {
+  const env = process.env, keys = Object.keys(env);
+  for (const k of keys) {
+    let t = null;
+    if (/KV_REST_API_URL$/.test(k)) t = k.replace(/URL$/, 'TOKEN');
+    else if (/REDIS_REST_URL$/.test(k)) t = k.replace(/URL$/, 'TOKEN');
+    if (t && env[k] && env[t]) return [env[k].replace(/\/+$/, ''), env[t]];
+  }
+  return [null, null];
+}
+const [URL, TOKEN] = findEnv();
 const KEY = 'stemflow:endorse';
 
 async function redis(...parts) {
