@@ -28,7 +28,11 @@ async function redis(...parts) {
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  if (!URL || !TOKEN) return res.status(503).json({ error: 'not configured' });
+  if (!URL || !TOKEN) {
+    // Names only (never values), to help see what Vercel injected.
+    const seen = Object.keys(process.env).filter(k => /KV|REDIS|UPSTASH/i.test(k)).sort();
+    return res.status(503).json({ error: 'not configured', env_names_seen: seen, vercel_env: process.env.VERCEL_ENV || null });
+  }
   try {
     if (req.method === 'GET') {
       const v = await redis('get', KEY);
