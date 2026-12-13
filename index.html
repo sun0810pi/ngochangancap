@@ -790,6 +790,67 @@ html[data-theme="dark"] .totop{color:#c7d2fe}
 .bar.tl-mode .tb-skip{display:none}
 .bar.tl-mode .tb-in{padding-right:190px}
 @media (max-width:900px){.bar.tl-mode .tb-in{padding-right:96px}}
+
+/* hero call-to-action under the status card */
+.hero-side{display:flex;flex-direction:column;gap:18px}
+.cta-endorse{position:relative;overflow:hidden;padding:22px 26px 20px;border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(243,240,255,.82));border:1px solid rgba(220,214,251,.95);box-shadow:inset 0 1px 0 #fff,0 24px 50px -30px rgba(109,103,228,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.cta-endorse::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(246,169,192,.35),transparent 70%);pointer-events:none}
+.cta-k{margin:0 0 4px;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d6457a}
+.cta-endorse h3{margin:0 0 8px;font-size:1.2rem;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+.cta-endorse>p:not(.cta-k):not(.cta-note){margin:0 0 16px;font-size:.95rem;line-height:1.6;color:var(--ink2)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.cta-btn{min-height:52px;padding:0 26px;font-size:1rem;border-radius:999px}
+.cta-btn.pop svg{animation:heart-pop 520ms cubic-bezier(.34,1.56,.64,1)}
+.cta-count{display:flex;align-items:baseline;gap:6px;margin:0;color:var(--ink2);font-size:.92rem}
+.cta-count[hidden]{display:none}
+.cta-count b{font-family:var(--head);font-size:1.7rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cta-note{margin:14px 0 0;font-size:.8rem;color:var(--muted)}
+html[data-theme="dark"] .cta-endorse{background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border-color:rgba(165,180,252,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 60px -30px rgba(0,0,0,.7)}
+html[data-theme="dark"] .cta-endorse h3,html[data-theme="dark"] .cta-count b{color:#fff}
+html[data-theme="dark"] .cta-k{color:#f9a8d4}
+@media (max-width:900px){.cta-endorse{padding:20px 20px 18px;border-radius:20px}.cta-btn{width:100%;justify-content:center}}
+
+/* hero mascot: introduces the page and invites an endorsement */
+.stem-cta{align-items:flex-start;margin-top:28px}
+.stem-cta .stem-fig{margin-top:6px}
+.stem-cta .stem-say{max-width:470px;margin:0;padding:18px 20px 16px;border-radius:22px 22px 22px 8px}
+.stem-say .say-p{display:block;margin:6px 0 0}
+.stem-cta .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px}
+.stem-cta .cta-btn{min-height:48px;padding:0 22px;font-size:.98rem;border-radius:999px}
+.cta-btn.pop svg{animation:heart-pop 520ms cubic-bezier(.34,1.56,.64,1)}
+.stem-cta .cta-count{display:flex;align-items:baseline;gap:6px;color:var(--ink2);font-size:.9rem}
+.stem-cta .cta-count[hidden]{display:none}
+.stem-cta .cta-count b{font-family:var(--head);font-size:1.6rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stem-cta .cta-note{display:block;margin-top:10px;font-size:.78rem;color:var(--muted)}
+/* hiding Stem keeps the invitation, only the character goes away */
+html.stem-off .stem.stem-cta{display:flex!important}
+html.stem-off .stem-cta .stem-fig{display:none}
+.stem-cta:not(.ready):not(.preview){display:flex}
+.stem-cta:not(.ready):not(.preview) .stem-fig{display:none}
+html[data-theme="dark"] .stem-cta .cta-count b{color:#fff}
+@media (max-width:900px){.stem-cta{flex-direction:column;gap:6px}.stem-cta .stem-say{border-radius:22px;max-width:none}.stem-cta .cta-btn{width:100%;justify-content:center}}
+
+/* footer: jump straight back to the top */
+.foot-top{margin:28px 0 0;text-align:center}
+.foot-top a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;color:var(--pen);border:1px solid var(--glass-b);background:var(--glass);box-shadow:var(--glass-sh);transition:transform 220ms cubic-bezier(.22,1,.36,1),color 200ms}
+.foot-top a:hover{color:var(--ink);transform:translateY(-2px)}
+.foot-top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform 260ms cubic-bezier(.22,1,.36,1)}
+.foot-top a:hover svg{transform:translateY(-3px)}
+html[data-theme="dark"] .foot-top a{color:#c7d2fe}
+@media print{.foot-top{display:none}}
+
+/* desktop: status card sits up beside the title; Stem runs across the hero as one wide row */
+@media (min-width:901px){
+  .hero-grid{align-items:start;row-gap:36px}
+  .hero-side{padding-top:58px}
+  .stem-cta{grid-column:1/-1;margin-top:0;align-items:center;gap:22px}
+  .stem-cta .stem-fig{margin-top:0}
+  .stem-cta .stem-say{flex:1;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,auto);gap:28px;align-items:center;padding:22px 26px;border-radius:24px 24px 24px 8px}
+  .stem-cta .say-text{display:block}
+  .stem-cta .say-cta{display:flex;flex-direction:column;align-items:flex-start;padding-left:28px;border-left:1px solid var(--glass-b)}
+  .stem-cta .cta-row{margin-top:0}
+}
+@media (max-width:900px){.stem-cta .say-text,.stem-cta .say-cta{display:block}.hero-copy{order:0}.stem-cta{order:1;margin-top:-12px}.hero-side{order:2}}
 </style>
 </head>
 <body>
@@ -827,14 +888,16 @@ html[data-theme="dark"] .totop{color:#c7d2fe}
         <p>Ngày 1/11/2026, tôi mở trang bình chọn của Cuộc thi Sáng tạo Tế bào gốc 2026 và thấy một poster mang đúng tên tài liệu tôi viết hồi tháng 7. Tên đề tài, sơ đồ, bảng kết quả, các biểu đồ đều có trong file của tôi. Danh sách thành viên thì không có tên tôi.</p>
       </div>
       <p class="actions"><a class="btn" href="#dong-thoi-gian">Xem dòng thời gian</a><a class="btn ghost" href="#doi-chieu">So file với poster</a></p>
-      <figure class="stem" data-stem="welcome"><div class="stem-fig" data-label="Stem · chào đón"></div><figcaption class="stem-say"><b>Chào bạn, mình là Stem.</b>Nếu chưa có nhiều thời gian, bạn có thể bắt đầu từ phần so file với poster.</figcaption></figure>
     </div>
+    <div class="hero-side">
     <aside class="status" aria-label="Tình trạng vụ việc">
       <p class="st-head"><b>Tình hình hiện tại</b><span>13/12</span></p>
       <a class="st-item amber" href="#tl-14"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><span><b>Ban Tổ chức hủy kết quả vòng 2A</b><small>Ngày 3/11, đội bị xác định vi phạm thể lệ</small></span></a>
       <a class="st-item red" href="#cao-buoc"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/></svg></span><span><b>Bài cáo buộc tôi "quấy rối" chưa được cải chính</b><small>Lời xin lỗi chỉ đăng trên Threads</small></span></a>
       <a class="st-item blue" href="#den-hom-nay"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Việc xác minh trách nhiệm cá nhân vẫn chưa có kết quả</b><small>Chưa nơi nào xem xét phần việc từng người</small></span></a>
     </aside>
+    </div>
+    <figure class="stem stem-cta" data-stem="welcome"><div class="stem-fig" data-label="Stem · chào đón"></div><figcaption class="stem-say"><span class="say-text"><b>Chào bạn, mình là Stem.</b><span class="say-p">Trang này kể lại StemFlow được làm ra thế nào, kèm minh chứng để bạn tự đối chiếu. Nếu chưa có nhiều thời gian, bạn có thể bắt đầu từ phần so file với poster.</span><span class="say-p">Nếu bạn đồng tình rằng nghiên cứu cần được ghi nhận đúng người làm, và cáo buộc cần được xác minh trên tài liệu gốc, bấm giúp mình nhé:</span></span><span class="say-cta"><span class="cta-row"><button type="button" class="btn-endorse cta-btn" id="endorseHero" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Tôi đồng tình</span></button><span class="cta-count" id="endorseHeroCount" hidden><b></b><span>người đã đồng tình</span></span></span><span class="cta-note">Không phải bình chọn ai đúng ai sai. Trang không thu thập danh tính.</span></span></figcaption></figure>
   </div>
 </header>
 <div class="band">
@@ -1619,6 +1682,7 @@ html[data-theme="dark"] .totop{color:#c7d2fe}
 <footer>
   <div class="wide">
     <p class="text">Đơn, phụ lục minh chứng MC1-MC19 và file gốc đã nộp cho Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM. Trang này bỏ tên người, tin nhắn riêng và thông tin liên lạc.</p>
+    <p class="foot-top"><a href="#top" id="footTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>Lên đầu trang</a></p>
   </div>
 </footer>
 
@@ -1827,7 +1891,7 @@ var STEM = {
      Two buttons (top bar + end of page) share one state. If the endpoint is missing
      (e.g. file opened locally), counts stay hidden. No identity is sent. */
   var ENDORSE_API = '/api/endorse', KEY = 'sf-endorse-v2';
-  var en = document.getElementById('endorse'), top = document.getElementById('endorseTop');
+  var en = document.getElementById('endorse'), top = document.getElementById('endorseTop'), hero = document.getElementById('endorseHero'), heroCount = document.getElementById('endorseHeroCount');
   if (en || top){
     var box = document.getElementById('endorseCount'), note = document.getElementById('endorseNote');
     var live = /^https?:$/.test(location.protocol), busy = false;
@@ -1836,12 +1900,14 @@ var STEM = {
       var t = n.toLocaleString('vi-VN');
       if (box){ box.querySelector('b').textContent = t; box.hidden = false; }
       if (top){ var c = top.querySelector('.cnt'); c.textContent = t; c.hidden = false; }
+      if (heroCount){ heroCount.querySelector('b').textContent = t; heroCount.hidden = false; }
       if (note) note.textContent = 'Đây không phải bình chọn ai đúng ai sai. Trang không thu thập danh tính; chỉ đếm tổng số lượt đồng tình, mỗi trình duyệt một lượt.';
     }
     function paint(){
       var on = load(KEY) === '1';
       if (en){ en.setAttribute('aria-pressed', on ? 'true' : 'false'); en.querySelector('span').textContent = on ? 'Bạn đã ghi nhận sự đồng tình' : 'Tôi đồng tình với nguyên tắc này'; }
       if (top){ top.setAttribute('aria-pressed', on ? 'true' : 'false'); top.querySelector('.lbl').textContent = on ? 'Đã đồng tình' : 'Đồng tình'; }
+      if (hero){ hero.setAttribute('aria-pressed', on ? 'true' : 'false'); hero.querySelector('span').textContent = on ? 'Bạn đã đồng tình' : 'Tôi đồng tình'; }
     }
     function read(r){ return r.ok || r.status === 429 ? r.json().then(function(j){ j._st = r.status; return j; }) : null; }
     function send(delta, retry){
@@ -1857,13 +1923,14 @@ var STEM = {
       if (busy) return;
       var on = load(KEY) !== '1';
       store(KEY, on ? '1' : null); paint();
-      if (on && top){ top.classList.remove('pop'); void top.offsetWidth; top.classList.add('pop'); }
+      if (on) [top, hero].forEach(function(x){ if (x){ x.classList.remove('pop'); void x.offsetWidth; x.classList.add('pop'); } });
       if (!live) return;
       busy = true;
       send(on ? 1 : -1).catch(function(){}).then(function(){ busy = false; });
     }
     if (en) en.addEventListener('click', toggle);
     if (top) top.addEventListener('click', toggle);
+    if (hero) hero.addEventListener('click', toggle);
     paint();
   }
 })();
@@ -1898,6 +1965,19 @@ var STEM = {
   window.addEventListener('scroll',function(){ if(!t){ t=true; requestAnimationFrame(f); } },{passive:true});
   b.addEventListener('click',function(){ window.scrollTo({top:0,behavior:rm?'auto':'smooth'}); var h=document.querySelector('.bar .brand'); if(h) setTimeout(function(){ h.focus({preventScroll:true}); }, rm?0:600); });
   f();
+})();
+</script>
+<script>
+/* Footer button: jump straight to the top, no long scroll animation. */
+(function(){
+  var a=document.getElementById('footTop'); if(!a) return;
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var h=document.documentElement, prev=h.style.scrollBehavior;
+    h.style.scrollBehavior='auto'; try{ window.scrollTo({top:0,left:0,behavior:'instant'}); }catch(err){ window.scrollTo(0,0); } requestAnimationFrame(function(){ requestAnimationFrame(function(){ h.style.scrollBehavior=prev; }); });
+    if(history.replaceState) history.replaceState(null,'',location.pathname+location.search);
+    var b=document.querySelector('.bar .brand'); if(b) b.focus({preventScroll:true});
+  });
 })();
 </script>
 </body>
